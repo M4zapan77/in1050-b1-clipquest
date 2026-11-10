@@ -10,8 +10,7 @@ Herramientas de Procesamiento para IA · Grupo B · Equipo 1 · Ibero León · O
 | --- | --- |
 | Diego Isaac Rico Hernández | Responsable del README y apoyo en la investigación de la problemática |
 | César Iván Macías Anguiano | Investigación de la problemática |
-| Ernesto Tehuintle Ramírez | Investigación de la problemática |
-| Sebastián Guerrero Ambriz | Investigación de la problemática |
+
 
 ## Problemática
 
