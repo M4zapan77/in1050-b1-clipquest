@@ -26,3 +26,12 @@ __pycache__/
 *.pt
 *.pth
 *.bin
+
+# Solo los cuatro extractos de demostración se incluyen en la v1.
+!app/ejemplos/fortnite_planeo.mp4
+!app/ejemplos/fortnite_rio.mp4
+!app/ejemplos/fortnite_barco.mp4
+!app/ejemplos/fortnite_cofre.mp4
+
+# Recortes guardados desde el notebook
+clips_exportados/

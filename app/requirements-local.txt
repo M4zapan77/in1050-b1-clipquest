@@ -1,0 +1,8 @@
+# Entorno local del proyecto; la receta de ZeroGPU esta en requirements.txt.
+torch==2.15.0
+transformers==5.24.1
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+gradio==6.32.0
+spaces==0.53.0
+imageio-ffmpeg==0.8.2

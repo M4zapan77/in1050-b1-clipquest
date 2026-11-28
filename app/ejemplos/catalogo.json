@@ -1,0 +1,54 @@
+[
+  {
+    "archivo": "fortnite_planeo.mp4",
+    "fuente": "2026-11-28 16-33-42.mkv",
+    "inicio_fuente": 90,
+    "consulta": "a video game character skydiving over an island",
+    "etiqueta": "Descenso sobre la isla",
+    "duracion": 90,
+    "fps": 10,
+    "resolucion": "960x540",
+    "audio": false,
+    "bytes": 23862140,
+    "preparacion": "sin audio; zonas de HUD, avisos y mapa cubiertas"
+  },
+  {
+    "archivo": "fortnite_rio.mp4",
+    "fuente": "2026-11-28 16-39-33.mkv",
+    "inicio_fuente": 150,
+    "consulta": "a sandy beach beside a blue river",
+    "etiqueta": "Orilla del río",
+    "duracion": 90,
+    "fps": 10,
+    "resolucion": "960x540",
+    "audio": false,
+    "bytes": 29243301,
+    "preparacion": "sin audio; zonas de HUD, avisos y mapa cubiertas"
+  },
+  {
+    "archivo": "fortnite_barco.mp4",
+    "fuente": "2026-11-28 16-45-05.mkv",
+    "inicio_fuente": 160,
+    "consulta": "a pirate ship flying under a skull balloon",
+    "etiqueta": "Barco volador",
+    "duracion": 90,
+    "fps": 10,
+    "resolucion": "960x540",
+    "audio": false,
+    "bytes": 26032299,
+    "preparacion": "sin audio; zonas de HUD, avisos y mapa cubiertas"
+  },
+  {
+    "archivo": "fortnite_cofre.mp4",
+    "fuente": "2026-11-28 16-51-03.mkv",
+    "inicio_fuente": 30,
+    "consulta": "a golden treasure chest in a video game",
+    "etiqueta": "Cofre dorado",
+    "duracion": 90,
+    "fps": 10,
+    "resolucion": "960x540",
+    "audio": false,
+    "bytes": 35317454,
+    "preparacion": "sin audio; zonas de HUD, avisos y mapa cubiertas"
+  }
+]

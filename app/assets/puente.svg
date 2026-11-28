@@ -1,0 +1,30 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="660" height="355" viewBox="0 0 660 355" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Ilustraci&#195;&#179;n &#194;&#183; Puente original">
+<g clip-path="url(#clip0_0_225)">
+<rect width="660" height="355" rx="14" fill="#141F1F"/>
+<rect id="Escena cielo" width="660" height="190" fill="#213330"/>
+<rect id="Escena horizonte" y="190" width="660" height="165" fill="#2E3D30"/>
+<circle id="Luna gameplay" cx="513" cy="70" r="31" fill="#B8D185" fill-opacity="0.72"/>
+<rect id="Monta&#195;&#177;a lejana 1" y="142" width="240" height="120" fill="#1A2B29"/>
+<rect id="Monta&#195;&#177;a lejana 2" x="210" y="126" width="250" height="145" fill="#1C2E29"/>
+<rect id="Monta&#195;&#177;a lejana 3" x="432" y="150" width="228" height="112" fill="#1A2926"/>
+<rect id="Terreno" y="243" width="660" height="112" fill="#293629"/>
+<rect id="Puente plataforma" x="212" y="211" width="264" height="15" rx="3" fill="#636E47"/>
+<rect id="Soporte puente 1" x="232" y="225" width="13" height="79" fill="#454F38"/>
+<rect id="Soporte puente 2" x="441" y="225" width="13" height="79" fill="#454F38"/>
+<rect id="Roca 1" x="57" y="225" width="71" height="48" rx="10" fill="#404D38"/>
+<rect id="Roca 2" x="520" y="247" width="88" height="44" rx="12" fill="#3B4A36"/>
+<rect id="Jugador cuerpo" x="325" y="186" width="17" height="37" rx="4" fill="#C7F545"/>
+<circle id="Jugador cabeza" cx="334" cy="178" r="7" fill="#E0EDB0"/>
+<rect id="Jugador arma" x="339" y="190" width="31" height="5" rx="2" fill="#D9E0B8"/>
+<circle id="Marcador foco exterior" cx="333" cy="182" r="31" fill="#C7F545" fill-opacity="0.14"/>
+<circle id="Marcador foco interior" cx="333" cy="182" r="17" fill="#C7F545" fill-opacity="0.12"/>
+<rect id="Overlay de video" width="660" height="355" fill="#050808" fill-opacity="0.08"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_225">
+<rect width="660" height="355" rx="14" fill="white"/>
+</clipPath>
+</defs>
+</svg>

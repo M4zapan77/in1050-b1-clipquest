@@ -1,0 +1,6 @@
+# Receta para el Space: Gradio y spaces los proporciona su SDK.
+torch==2.8.0
+transformers==5.20.2
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+imageio-ffmpeg==0.8.2
