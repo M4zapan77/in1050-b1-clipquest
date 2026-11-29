@@ -1,4 +1,4 @@
-# Entorno local del proyecto; la receta de ZeroGPU esta en requirements.txt.
+# Dependencias de ClipQuest para ejecución local.
 torch==2.15.0
 transformers==5.24.1
 opencv-python-headless==5.1.0.95

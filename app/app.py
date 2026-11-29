@@ -389,6 +389,6 @@ if __name__ == "__main__":
         button_primary_text_color="#090c0d", button_primary_text_color_dark="#090c0d",
     )
     crear_app().queue(max_size=10).launch(
-        css=(BASE / "estilos.css").read_text(encoding="utf-8"), theme=tema,
+        css=(BASE / "assets" / "css" / "estilos.css").read_text(encoding="utf-8"), theme=tema,
         max_file_size=MAX_BYTES, show_error=False, state_session_capacity=20,
     )

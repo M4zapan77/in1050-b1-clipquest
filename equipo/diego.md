@@ -1,7 +1,7 @@
 # Diego Isaac Rico Hernández
 
-**Equipo:** 1 · **Grupo:** B
+**Participación en ClipQuest:** documentación del producto e investigación de la problemática.
 
-**Papel en ClipQuest:** responsable de la portada y documentación del README, con apoyo en la investigación de la problemática.
-
-**Responsabilidad en la Fase 2:** mantener coherentes el público objetivo, el caso de uso, el modelo, el diagrama, la infraestructura y los cambios derivados de la retroalimentación; colaborar en la revisión de la investigación.
+Mantiene la presentación del proyecto, la guía de uso y la coherencia entre
+el caso de uso, el modelo y el funcionamiento documentado. Colabora con César
+en la revisión de la investigación.

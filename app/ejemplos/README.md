@@ -1,8 +1,7 @@
 # Ejemplos de Fortnite
 
-Cuatro extractos de **90 segundos** preparados desde las grabaciones aportadas
-por el equipo en la carpeta local `ClipQuest/ejemplos/`. Los MKV originales se
-conservan allí y quedan fuera del repositorio. La v1 incluye únicamente estos
+Cuatro extractos de **90 segundos** preparados desde grabaciones aportadas
+por el equipo. Los MKV originales se conservan fuera del repositorio. La v1 incluye únicamente estos
 cuatro extractos preparados para demostrar la aplicación.
 
 | MP4 | MKV de origen | Intervalo en el original | Consulta incluida |
@@ -27,5 +26,5 @@ En la app, selecciona un candidato, ajusta 5–30 segundos y pulsa **Exportar
 clip seleccionado**. En el notebook, usa la sección **7. Exportar los clips
 de video**. Ambas salidas son MP4 H.264 reproducibles y descargables.
 
-Estos cuatro ejemplos demuestran el funcionamiento; **no sustituyen las 20
-consultas con intervalos de referencia** ni prueban la meta de 14 aciertos.
+Estos ejemplos permiten probar el funcionamiento. Los resultados proceden
+del modelo y requieren revisión; las consultas no garantizan una escena correcta.

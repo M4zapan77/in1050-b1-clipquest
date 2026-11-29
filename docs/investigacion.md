@@ -1,6 +1,6 @@
 # Investigación de la problemática de ClipQuest
 
-ClipQuest propone facilitar la búsqueda de escenas en grabaciones de Fortnite para creadores aficionados que editan sus propios videos. El avance de la Fase 2 documenta el problema, las alternativas disponibles y el diseño de un prototipo académico. Sus beneficios y metas se comprobarán durante el desarrollo del Parcial III; todavía no se presentan resultados de funcionamiento.
+ClipQuest facilita la búsqueda de escenas en grabaciones de Fortnite para creadores que editan sus propios videos. Esta investigación reúne el problema, las alternativas y los criterios que sustentan la búsqueda visual del producto. Los datos de contexto describen el uso de contenido de videojuegos; no representan una medición del ahorro de tiempo de ClipQuest.
 
 ## El problema
 
@@ -15,7 +15,7 @@ Como contexto, el informe de YouTube Gaming de Stream Hatchet registra 8.8 mil m
 | Horas vistas en YouTube Gaming | 8.8 mil millones, durante 2025 | Transmisiones de videojuegos en YouTube Gaming | Describe el contexto de consumo de grabaciones y transmisiones; no demuestra por sí solo una necesidad de edición | [Stream Hatchet, informe 2025](https://hatchet.gg/resources/guides/2025-youtube-gaming-live-streaming-trends/) |
 | Publicaciones de gaming en YouTube Shorts | Aproximadamente seis millones, en agosto de 2025 | Publicaciones cortas relacionadas con videojuegos | Contextualiza la producción de contenido breve al que puede destinarse una selección de escenas | [Stream Hatchet, informe 2025](https://hatchet.gg/resources/guides/2025-youtube-gaming-live-streaming-trends/) |
 
-Para estudiar la necesidad concreta, el equipo comparará la búsqueda manual y la asistida sobre los mismos fragmentos. Se registrará si aparece el momento buscado y cuánto tarda la persona en localizarlo. Esto permitirá evaluar una hipótesis de utilidad sin atribuir al prototipo un ahorro todavía no medido.
+La búsqueda manual y la asistida pueden compararse sobre las mismas escenas mediante el tiempo de localización y la relevancia de los resultados. El ahorro depende del video, la consulta y la revisión del creador; no se atribuye al producto una reducción de tiempo que no se haya medido.
 
 Las siguientes capturas del canal TheGrefg, seleccionadas en la documentación del equipo, ilustran publicaciones de distinta duración. No constituyen una muestra representativa ni permiten atribuir diferencias de visitas a la duración.
 
@@ -27,7 +27,7 @@ Figura 1. Publicación con duración visible de 21:46. [Captura aportada por el 
 
 Figura 2. Publicación con duración visible de 1:46:59. [Captura aportada por el equipo](https://github.com/user-attachments/assets/a0e63c70-4f89-495d-adee-eaf3f377e920).
 
-Aunque el problema incluye grabaciones largas, la primera versión procesará **fragmentos de hasta cinco minutos**. El creador proporcionará previamente un fragmento de su grabación. La evaluación medirá la búsqueda dentro de ese fragmento e informará por separado cualquier tiempo de preparación. Este alcance permite probar la idea antes de plantear sesiones completas.
+ClipQuest admite **grabaciones de hasta 30 minutos y 2 GB**. Analiza como máximo 300 fotogramas y conserva sus marcas de tiempo para revisar y exportar las escenas elegidas. El intervalo de muestreo aumenta en videos largos, por lo que un evento breve puede quedar entre muestras.
 
 ## Cómo se resuelve hoy
 
@@ -44,53 +44,51 @@ Existen procesos manuales y herramientas que ayudan a navegar o seleccionar cont
 
 Una búsqueda basada únicamente en palabras del audio no recupera necesariamente lo que aparece en pantalla. La propuesta utiliza un modelo que relaciona imágenes y texto para comparar descripciones con fotogramas. El trabajo original de CLIP estudia esa asociación y su transferencia a distintas tareas visuales [2]. Esto justifica explorar su uso, pero no garantiza precisión en Fortnite.
 
-Se conserva `openai/clip-vit-base-patch32`, elegido en la Fase 1. La Model Card describe sus codificadores de imagen y texto y advierte dificultades con categorías muy específicas y conteo de objetos [3]. Por ello, las primeras consultas se formularán en inglés y describirán elementos visibles; las búsquedas ambiguas y las acciones que requieren contexto temporal se tratarán como posibles limitaciones.
+ClipQuest utiliza `openai/clip-vit-base-patch32`. La Model Card describe sus codificadores de imagen y texto y advierte dificultades con categorías muy específicas y conteo de objetos [3]. Por ello, las consultas se formulan en inglés y describen elementos visibles. Las búsquedas ambiguas y las acciones que requieren contexto temporal son limitaciones del enfoque.
 
-| Modelo | Parámetros aproximados | Licencia | Ventajas para el prototipo | Desventajas o aspectos por comprobar |
+| Modelo | Parámetros aproximados | Licencia | Ventajas para ClipQuest | Desventajas o aspectos por comprobar |
 | --- | --- | --- | --- | --- |
-| [CLIP ViT-B/32](https://huggingface.co/openai/clip-vit-base-patch32) | 151.28 millones | [MIT](https://github.com/openai/CLIP/blob/main/LICENSE) [4] | Continúa el trabajo de la Fase 1 y permite comparar imagen y texto; su cantidad de parámetros es menor que la de la alternativa indicada | Su desempeño con escenas y objetos de Fortnite no se ha medido; puede confundir detalles visuales o consultas poco precisas |
+| [CLIP ViT-B/32](https://huggingface.co/openai/clip-vit-base-patch32) | 151.28 millones | [MIT](https://github.com/openai/CLIP/blob/main/LICENSE) [4] | Permite comparar imagen y texto; su cantidad de parámetros es menor que la de la alternativa indicada | La validación técnica no establece una precisión estadística en Fortnite; puede confundir detalles visuales o consultas poco precisas |
 | [SigLIP base-patch16-224](https://huggingface.co/google/siglip-base-patch16-224) | La ficha indica 0.2B, aproximadamente 200 millones para el modelo completo | Apache 2.0, indicada en su ficha [5] | También permite recuperación imagen-texto; ofrece una alternativa para comparar los mismos casos | Tiene más parámetros que el CLIP elegido y aún no se dispone de mediciones locales de precisión, memoria o tiempo |
 
 SigLIP introduce una función de pérdida sigmoide para el entrenamiento de pares imagen-texto [6]. Esa diferencia no demuestra por sí misma que sea más rápido o más preciso en este proyecto. La elección inicial de CLIP se justifica por continuidad, documentación disponible y una estimación menor de memoria de pesos; no supone una superioridad ya comprobada frente a SigLIP.
 
-El modelo calculará la afinidad entre cada fotograma y la consulta. La aplicación se encargará de validar el video, extraer fotogramas, conservar sus tiempos, ordenar los resultados y mostrar vistas previas. Una puntuación alta servirá para ordenar candidatos; no se presentará como una probabilidad calibrada de que la escena sea correcta.
+El modelo calcula la afinidad entre cada fotograma y la consulta. La aplicación valida el video, extrae imágenes, conserva sus tiempos, ordena los resultados y muestra vistas previas. La puntuación ordena candidatos y no representa una probabilidad calibrada de que la escena sea correcta.
 
 ## Usuarios y requisitos
 
 El usuario principal es un creador aficionado que graba Fortnite, maneja archivos de video y realiza su propia edición. No necesita conocimientos de programación. Puede recordar características visibles de una escena y aceptar revisar varios candidatos antes de elegir un fragmento. La propuesta no incluye detección de trampas ni decisiones sobre la conducta de otros jugadores.
 
-La interfaz y el flujo de trabajo deberán comunicar el límite de cinco minutos y el uso inicial de consultas en inglés. También deberán distinguir las sugerencias del sistema de la decisión de publicación del creador. Los siguientes requisitos y criterios describen lo que se comprobará en el Parcial III.
+La interfaz comunica los límites de 30 minutos y 2 GB y el uso de consultas en inglés. El usuario revisa las sugerencias y elige el fragmento que desea exportar.
 
-| Requisito | Cómo se comprobará | Criterio de aceptación propuesto |
-| --- | --- | --- |
-| Recibir un video legible de hasta cinco minutos | Probar archivos válidos, dañados y de duración superior al límite | Aceptar archivos legibles dentro del límite e informar claramente los casos rechazados |
-| Recibir una consulta breve en inglés | Probar consultas preparadas y entradas vacías | Solicitar una descripción no vacía y evitar la búsqueda cuando no hay consulta |
-| Mostrar candidatos localizables | Revisar las salidas de las búsquedas de prueba | Presentar hasta cinco resultados con una vista previa y un tiempo que permita verificar el momento |
-| Recuperar escenas relacionadas | Realizar 20 consultas con escenas de referencia anotadas previamente | Encontrar una escena válida entre los primeros cinco resultados en al menos 14 consultas, equivalente al 70 % |
-| Medir la utilidad frente al proceso manual | Comparar las mismas consultas y fragmentos en ambas condiciones | Registrar tiempos y aciertos de ambos métodos, incluidos los casos donde la búsqueda manual resulte mejor |
-| Proteger los archivos de entrada | Revisar la carpeta temporal y los archivos destinados al repositorio | Evitar la publicación del video original y eliminar los temporales al finalizar, cancelar o fallar la sesión |
+| Requisito | Comportamiento del producto |
+| --- | --- |
+| Recibir un video legible | Valida permiso, formato, duración, tamaño y resolución e informa los rechazos |
+| Recibir una consulta visual | Solicita una descripción no vacía y limita su longitud |
+| Localizar momentos candidatos | Presenta hasta cinco escenas con imagen, marca de tiempo y similitud |
+| Exportar una escena | Genera un MP4 del momento elegido, con la duración indicada |
+| Informar el tiempo de búsqueda | Muestra segundos con dos decimales junto a los resultados |
+| Proteger los archivos de entrada | Mantiene los originales fuera del repositorio y permite limpiar la sesión |
 
-La meta de 14 aciertos en 20 búsquedas fue aceptada como **propuesta de evaluación**, no como resultado obtenido. Cada consulta tendrá un intervalo de referencia marcado antes de ejecutar el sistema. Habrá acierto si al menos una de las primeras cinco marcas de tiempo cae en un intervalo que el equipo haya considerado válido para esa consulta.
-
-La proporción se calculará como `consultas con acierto / 20`. Se conservará un registro de consultas, intervalos y resultados para revisar errores. Los ensayos manuales y asistidos se realizarán en condiciones comparables y se alternará su orden para reducir el efecto de recordar la escena. El tiempo de preparación del fragmento se registrará aparte. No se fija todavía un límite de segundos porque falta medir el entorno real.
+Las 15 pruebas técnicas y las ejecuciones con los ejemplos comprueban el flujo de la aplicación. No equivalen a una medición estadística de relevancia ni garantizan que una consulta recupere la escena esperada. La selección final requiere revisión del creador.
 
 ## Impacto ético
 
-**Privacidad y permisos.** Las grabaciones pueden contener conversaciones, nombres de usuario y otros elementos que identifiquen a personas. Se utilizarán archivos propios o autorizados; los ejemplos publicados deberán omitir o cubrir datos sensibles. Subir el video a Colab implica procesarlo en un servicio externo, por lo que esa condición deberá comunicarse al usuario. Los videos originales no formarán parte del repositorio público.
+**Privacidad y permisos.** Las grabaciones pueden contener conversaciones, nombres de usuario y otros elementos que identifiquen a personas. El usuario debe aportar archivos propios o autorizados. Los ejemplos incluidos no tienen audio y cubren zonas de nombres y avisos. El procesamiento local ocurre en la computadora que ejecuta la aplicación; los originales quedan fuera del repositorio.
 
-**Sesgos y límites.** El desempeño puede variar según los escenarios, personajes, iluminación, interfaz o forma de describir la escena. La Model Card de CLIP advierte que sus resultados dependen de las categorías y del contexto de evaluación [3]. El equipo probará consultas variadas y documentará fallos. Una limitación lingüística o visual no se atribuirá automáticamente a un error del creador.
+**Sesgos y límites.** El desempeño puede variar según los escenarios, personajes, iluminación, interfaz o forma de describir la escena. La Model Card de CLIP advierte que sus resultados dependen de las categorías y del contexto de evaluación [3]. Los resultados se presentan para revisión humana. Una limitación lingüística o visual no se atribuye automáticamente a un error del creador.
 
-**Consecuencias y responsabilidad.** Una sugerencia equivocada puede hacer perder tiempo o llevar al creador a seleccionar un fragmento distinto al deseado. El sistema mostrará los candidatos para revisión y no publicará automáticamente. El equipo será responsable de documentar límites y corregir fallos del prototipo; el creador conservará la responsabilidad de revisar el contenido y los permisos antes de compartirlo.
+**Consecuencias y responsabilidad.** Una sugerencia equivocada puede hacer perder tiempo o llevar al creador a seleccionar un fragmento distinto al deseado. El sistema muestra candidatos para revisión y exporta el fragmento que el usuario elige. El equipo documenta los límites del producto; el creador revisa el contenido y los permisos antes de compartirlo.
 
-**Infraestructura y costo energético.** Colab con GPU es el entorno inicial propuesto, pero sus recursos no son ilimitados ni están garantizados [7]. Se registrarán el dispositivo utilizado, los minutos de procesamiento, la cantidad de fotogramas y las repeticiones. Con una potencia media estimada o medida, la energía puede expresarse como `E (kWh) = P_media (W) × tiempo (h) / 1000`. La estimación deberá indicar qué componentes incluye y no presentarse como una medición del centro de datos completo.
+**Infraestructura y costo energético.** La aplicación funciona en CPU o CUDA si está disponible. Limita el muestreo a 300 imágenes y reutiliza los vectores del mismo video durante la sesión. El consumo depende del dispositivo y del tiempo de procesamiento. Con una potencia estimada o medida puede expresarse como `E (kWh) = P_media (W) × tiempo (h) / 1000`; la estimación debe indicar qué componentes incluye.
 
-No se afirmará una huella de carbono sin información sobre energía y factores de emisión. Para limitar trabajo innecesario se reutilizarán los resultados del procesamiento de un mismo fragmento durante la sesión y se evitará repetir búsquedas idénticas sin propósito de evaluación.
+No se afirma una huella de carbono sin información sobre energía y factores de emisión. La reutilización de imágenes y vectores reduce el procesamiento repetido dentro de una sesión.
 
-| Riesgo | Personas afectadas | Mitigación prevista | Responsable | Verificación |
+| Riesgo | Personas afectadas | Mitigación | Responsable | Verificación |
 | --- | --- | --- | --- | --- |
 | Exposición de conversaciones o identificadores | Creador y personas presentes en el video | Usar material autorizado, ocultar datos y mantener originales fuera del repositorio | Usuario y equipo de desarrollo | Revisar los ejemplos publicados y la lista de archivos que se compartirán |
 | Resultados visuales poco relevantes | Creador | Mostrar candidatos, permitir revisión y registrar errores por tipo de consulta | Equipo de desarrollo y usuario | Conservar consultas y resultados de la evaluación |
-| Conservación innecesaria de archivos | Personas identificables en las grabaciones | Eliminar temporales en finalización, cancelación y error | Equipo de desarrollo | Comprobar los tres escenarios durante las pruebas |
+| Conservación innecesaria de archivos | Personas identificables en las grabaciones | Limpiar la sesión y aplicar la caducidad periódica de Gradio | Equipo de desarrollo | Comprobar los tres escenarios durante las pruebas |
 | Procesamiento repetido y consumo evitable | Equipo e infraestructura utilizada | Registrar ejecuciones y reutilizar el procesamiento de un fragmento durante la sesión | Equipo de desarrollo | Revisar tiempos, dispositivo y número de ejecuciones |
 
 ## Referencias
