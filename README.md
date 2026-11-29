@@ -1,4 +1,4 @@
-# ClipQuest · v1
+# ClipQuest
 
 Encuentra momentos de tus partidas de Fortnite a partir de una descripción.
 ClipQuest analiza tu grabación con CLIP, muestra escenas candidatas y permite
@@ -8,6 +8,8 @@ La aplicación utiliza Gradio y funciona localmente desde el navegador.
 
 **Versión en línea:** [Abrir ClipQuest](https://huggingface.co/spaces/mazapan77/ClipQuest).
 
+Para ejecutarlo en tu computadora, consulta la [guía de instalación](docs/instalacion.md).
+
 ## Qué puedes hacer
 
 - Cargar una grabación propia o autorizada de hasta **30 minutos y 2 GB**.
@@ -15,98 +17,6 @@ La aplicación utiliza Gradio y funciona localmente desde el navegador.
 - Revisar hasta cinco resultados con imagen, similitud y marca de tiempo.
 - Elegir una escena y exportar un clip de **5 a 30 segundos** con audio si existe.
 - Probar cuatro ejemplos de Fortnite incluidos, con un clic.
-
-## Instalación en Windows con Git Bash
-
-### 1. Comprueba los requisitos
-
-Necesitas **Git** y **Python 3.11** instalados. La versión comprobada del proyecto
-es Python **3.11.9**. Durante la instalación de Python, activa la opción para
-agregarlo al PATH.
-
-Abre **Git Bash** y ejecuta:
-
-```bash
-git --version
-python --version
-```
-
-Ambos comandos deben mostrar una versión. Si aparece `command not found`,
-instala la herramienta correspondiente y vuelve a abrir Git Bash.
-
-### 2. Descarga el proyecto
-
-```bash
-git clone https://github.com/M4zapan77/in1050-b1-clipquest.git
-cd in1050-b1-clipquest
-```
-
-Los comandos siguientes se ejecutan dentro de esa carpeta, donde están
-`README.md` y `requirements.txt`. Si ya tienes el repositorio, abre Git Bash
-dentro de su carpeta y continúa en el paso 3.
-
-### 3. Crea y activa el entorno
-
-```bash
-python -m venv .venv
-source .venv/Scripts/activate
-```
-
-Al activarlo aparecerá `(.venv)` al comienzo de la línea de la terminal.
-
-### 4. Instala las dependencias
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-Espera a que termine la instalación. Necesitas conexión a internet y espacio
-para las bibliotecas y los pesos del modelo.
-
-### 5. Inicia ClipQuest
-
-```bash
-python app/app.py
-```
-
-Deja la terminal abierta. Mostrará una dirección como:
-
-```text
-Running on local URL: http://127.0.0.1:7860
-```
-
-Abre esa dirección en el navegador de **la misma computadora**. Si la terminal
-muestra otro puerto, utiliza la dirección que indique.
-
-### 6. Busca y descarga tu clip
-
-1. Carga una grabación o pulsa uno de los cuatro ejemplos incluidos.
-2. Escribe una descripción en inglés, como `a golden treasure chest in a video game`.
-3. Confirma que tienes permiso para procesar el video.
-4. Pulsa **Buscar escenas** y revisa los resultados.
-5. Selecciona una miniatura y ajusta la duración del recorte.
-6. Pulsa **Exportar clip seleccionado**, reproduce el resultado y descarga el MP4.
-7. Usa **Terminar y borrar la grabación de la sesión** cuando acabes.
-
-La primera búsqueda descarga CLIP y puede tardar más. Las siguientes utilizan
-la caché del modelo. El tiempo de búsqueda aparece junto a los resultados.
-
-### 7. Cierra la aplicación
-
-En Git Bash, pulsa **Ctrl + C**. Después puedes salir del entorno con:
-
-```bash
-deactivate
-```
-
-Para volver a abrir ClipQuest otro día, entra a la carpeta del repositorio y ejecuta:
-
-```bash
-source .venv/Scripts/activate
-python app/app.py
-```
-
-Si necesitas PowerShell o resolver un error, consulta la [guía de uso local](docs/uso-local.md).
 
 ## Modelo y funcionamiento
 
@@ -136,14 +46,14 @@ aplicación. Revisa los permisos y los datos visibles antes de subirla.
 
 El botón de terminar elimina la carga y el último recorte temporal de la sesión.
 Gradio limpia periódicamente las miniaturas; consulta sus plazos y límites en
-la [guía de uso local](docs/uso-local.md#privacidad-y-archivos).
+la [guía de uso local](docs/instalacion.md#privacidad-y-archivos).
 
 ## Documentación y archivos
 
 | Recurso | Contenido |
 | --- | --- |
 | [Aplicación](app/README.md) | Entradas, resultados y recursos de la interfaz |
-| [Guía de uso local](docs/uso-local.md) | Instalación, apertura, notebook y solución de errores |
+| [Instalación y uso local](docs/instalacion.md) | Instalación, apertura, notebook y solución de errores |
 | [Implementación y validación](docs/implementacion.md) | Componentes, pruebas y límites del producto |
 | [Ejemplos](app/ejemplos/README.md) | Cuatro videos de Fortnite, consultas y procedencia |
 | [Notebook del modelo](notebooks/clipquest_modelo.ipynb) | Modelo paso a paso y exportación de clips |

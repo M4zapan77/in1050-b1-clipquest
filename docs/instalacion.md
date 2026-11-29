@@ -1,7 +1,8 @@
-# Guía de uso local de ClipQuest
+# Instalación y uso local de ClipQuest
 
-Esta guía permite ejecutar ClipQuest en una computadora con Windows. La app
-se abre en el navegador y la terminal mantiene el proceso en funcionamiento.
+Esta guía reúne los requisitos y los pasos para instalar y ejecutar ClipQuest
+en Windows. La app se abre en el navegador y la terminal mantiene el proceso
+en funcionamiento.
 
 ## Requisitos
 

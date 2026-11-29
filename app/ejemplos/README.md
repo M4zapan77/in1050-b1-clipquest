@@ -1,7 +1,7 @@
 # Ejemplos de Fortnite
 
 Cuatro extractos de **90 segundos** preparados desde grabaciones aportadas
-por el equipo. Los MKV originales se conservan fuera del repositorio. La v1 incluye únicamente estos
+por el equipo. Los MKV originales se conservan fuera del repositorio. Se incluyen
 cuatro extractos preparados para demostrar la aplicación.
 
 | MP4 | MKV de origen | Intervalo en el original | Consulta incluida |

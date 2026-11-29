@@ -27,7 +27,7 @@ __pycache__/
 *.pth
 *.bin
 
-# Solo los cuatro extractos de demostración se incluyen en la v1.
+# Solo los cuatro extractos de demostración se incluyen en el repositorio.
 !app/ejemplos/fortnite_planeo.mp4
 !app/ejemplos/fortnite_rio.mp4
 !app/ejemplos/fortnite_barco.mp4

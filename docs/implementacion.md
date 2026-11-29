@@ -18,7 +18,7 @@ app/
     puente.svg                    Ilustración de ayuda
   ejemplos/                       Cuatro videos, catálogo y documentación
 docs/
-  uso-local.md                    Instalación y uso paso a paso
+  instalacion.md                  Instalación y uso paso a paso
   implementacion.md               Componentes, validación y límites
   investigacion.md                Problema, alternativas y selección del modelo
   img/                            Capturas y figuras de la documentación
@@ -65,7 +65,7 @@ La selección y la exportación no ejecutan de nuevo la inferencia.
 La ejecución utiliza CPU o CUDA si está disponible. `imageio-ffmpeg` incluye
 FFmpeg para exportar MP4. Las versiones de las dependencias están fijadas en
 `requirements.txt`; la instalación y el notebook se explican en
-[uso local](uso-local.md).
+[uso local](instalacion.md).
 
 ## Validación técnica
 
@@ -106,7 +106,7 @@ fuera del repositorio.
 El botón de terminar solo elimina archivos de la caché de la aplicación.
 Los ejemplos, originales y recortes guardados por el usuario se conservan.
 Los plazos de Gradio y sus límites están en la
-[guía de uso local](uso-local.md#privacidad-y-archivos).
+[guía de uso local](instalacion.md#privacidad-y-archivos).
 
 ## Referencias
 

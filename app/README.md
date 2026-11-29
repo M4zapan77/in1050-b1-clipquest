@@ -4,23 +4,10 @@ Busca momentos de Fortnite con una descripción y descarga el fragmento que
 quieras utilizar. La interfaz de Gradio recibe tu video, compara sus imágenes
 con el texto mediante CLIP y muestra hasta cinco escenas candidatas.
 
-## Ejecutar localmente
+## Uso local
 
-Desde la **raíz del repositorio**, con Python 3.11 y Git Bash de Windows:
-
-```bash
-python -m venv .venv
-source .venv/Scripts/activate
-python -m pip install -r requirements.txt
-python app/app.py
-```
-
-Abre en el navegador la URL que muestre la terminal, normalmente
-`http://127.0.0.1:7860`. Mantén esa terminal abierta mientras usas ClipQuest.
-La primera búsqueda descarga el modelo; después se reutiliza la caché.
-
-La [guía paso a paso](../docs/uso-local.md) explica la descarga del proyecto,
-PowerShell, el notebook y los errores habituales.
+La [guía de instalación y uso local](../docs/instalacion.md) reúne los requisitos,
+los pasos para Git Bash y PowerShell, el notebook y la solución de errores.
 
 ## Buscar y exportar
 
@@ -51,7 +38,7 @@ para ordenar candidatos; no representa una probabilidad de acierto.
 El video se procesa en la computadora que ejecuta la aplicación. Usa el botón
 de terminar para borrar la carga y el último recorte de la sesión. Los plazos
 de limpieza y los archivos conservados se describen en la
-[guía de privacidad](../docs/uso-local.md#privacidad-y-archivos).
+[guía de privacidad](../docs/instalacion.md#privacidad-y-archivos).
 
 ## Organización
 
