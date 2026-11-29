@@ -31,7 +31,8 @@ os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")
 import gradio as gr
 
 MODELO_ID = "openai/clip-vit-base-patch32"
-DISPOSITIVO = "cuda" if torch.cuda.is_available() else "cpu"
+ZERO_GPU = os.environ.get("SPACES_ZERO_GPU", "").lower() in {"true", "1", "yes"}
+DISPOSITIVO = "cuda" if ZERO_GPU or torch.cuda.is_available() else "cpu"
 MAX_SEGUNDOS = 30 * 60
 MAX_BYTES = 2 * 1024 ** 3
 MAX_FOTOGRAMAS = 300
@@ -62,7 +63,7 @@ def cargar_modelo():
 
 # En ZeroGPU el modelo debe colocarse en CUDA durante el arranque.
 # En una computadora normal se carga al solicitar la primera búsqueda.
-if os.environ.get("SPACES_ZERO_GPU", "").lower() in {"true", "1", "yes"}:
+if ZERO_GPU:
     cargar_modelo()
 
 
@@ -135,7 +136,6 @@ def extraer_fotogramas(ruta):
         captura.release()
 
 
-@spaces.GPU(duration=60)
 def comparar_con_clip(imagenes, consulta, vectores=None):
     """Compara imagen y texto mediante coseno; no aplica softmax ni porcentajes."""
     modelo, procesador = cargar_modelo()
@@ -208,6 +208,7 @@ def terminar(archivo, estado):
     return None, "", False, [], [], None, "", "", "Sesión finalizada. Puedes comenzar otra búsqueda.", None, "", None
 
 
+@spaces.GPU(duration=60)
 def buscar(archivo, consulta, permiso, estado):
     """Función conectada a Gradio: validar, extraer, comparar y mostrar."""
     inicio = time.perf_counter()

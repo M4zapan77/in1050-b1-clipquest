@@ -6,6 +6,8 @@ reproducir y descargar el fragmento que elijas como un archivo MP4.
 
 La aplicación utiliza Gradio y funciona localmente desde el navegador.
 
+**Versión en línea:** [Abrir ClipQuest](https://huggingface.co/spaces/mazapan77/ClipQuest).
+
 ## Qué puedes hacer
 
 - Cargar una grabación propia o autorizada de hasta **30 minutos y 2 GB**.
@@ -128,6 +130,9 @@ Usa grabaciones propias o autorizadas y revisa los nombres, conversaciones y
 otros datos personales que puedan aparecer. El video se procesa en la
 computadora donde ejecutas ClipQuest. Los pesos del modelo se descargan, pero
 los fotogramas no se envían a una API de inferencia.
+
+Al usar la versión en línea, la grabación se carga al servidor que ejecuta la
+aplicación. Revisa los permisos y los datos visibles antes de subirla.
 
 El botón de terminar elimina la carga y el último recorte temporal de la sesión.
 Gradio limpia periódicamente las miniaturas; consulta sus plazos y límites en
