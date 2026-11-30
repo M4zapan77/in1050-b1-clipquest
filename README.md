@@ -6,9 +6,32 @@ reproducir y descargar el fragmento que elijas como un archivo MP4.
 
 La aplicación utiliza Gradio y funciona localmente desde el navegador.
 
-**Versión en línea:** [Abrir ClipQuest](https://huggingface.co/spaces/mazapan77/ClipQuest).
+## La app
 
-Para ejecutarlo en tu computadora, consulta la [guía de instalación](docs/instalacion.md).
+[Abrir ClipQuest](https://huggingface.co/spaces/mazapan77/ClipQuest) ·
+[Guía de instalación](docs/instalacion.md) ·
+[Documento técnico](docs/in1050-b1-documento-final.pdf)
+
+![ClipQuest en el Space: candidatos, tiempo de búsqueda y vista previa de un cofre.](docs/img/clipquest-space.jpg)
+
+<details>
+<summary>Ejecutar en tu computadora</summary>
+
+Con Python 3.11 y Git instalados, abre Git Bash en la carpeta del repositorio:
+
+```bash
+python -m venv .venv
+source .venv/Scripts/activate
+python -m pip install -r requirements.txt
+python app/app.py
+```
+
+Abre la dirección que indique la terminal, normalmente
+[http://127.0.0.1:7860](http://127.0.0.1:7860), y mantén la terminal abierta.
+La primera búsqueda descarga el modelo. La [guía completa](docs/instalacion.md)
+incluye la descarga del proyecto, los requisitos, PowerShell y la solución de errores.
+
+</details>
 
 ## Qué puedes hacer
 
@@ -55,6 +78,7 @@ la [guía de uso local](docs/instalacion.md#privacidad-y-archivos).
 | [Aplicación](app/README.md) | Entradas, resultados y recursos de la interfaz |
 | [Instalación y uso local](docs/instalacion.md) | Instalación, apertura, notebook y solución de errores |
 | [Implementación y validación](docs/implementacion.md) | Componentes, pruebas y límites del producto |
+| [Documento técnico](docs/in1050-b1-documento-final.pdf) | Problema, metodología, implementación y resultados |
 | [Ejemplos](app/ejemplos/README.md) | Cuatro videos de Fortnite, consultas y procedencia |
 | [Notebook del modelo](notebooks/clipquest_modelo.ipynb) | Modelo paso a paso y exportación de clips |
 | [Investigación](docs/investigacion.md) | Problema, alternativas y selección del modelo |

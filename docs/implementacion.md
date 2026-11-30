@@ -8,9 +8,10 @@ La interfaz utiliza Gradio y la búsqueda utiliza CLIP ViT-B/32.
 
 ```text
 README.md                         Presentación y primeros pasos
-requirements.txt                  Dependencias para ejecutar la aplicación
+requirements.txt                  Dependencias para ejecución local
 app/
   app.py                          Búsqueda, interfaz y eventos
+  requirements.txt                Dependencias del Space
   clipquest_video.py               Exportación MP4 compartida con el notebook
   README.md                       Descripción de la aplicación
   assets/
@@ -21,6 +22,7 @@ docs/
   instalacion.md                  Instalación y uso paso a paso
   implementacion.md               Componentes, validación y límites
   investigacion.md                Problema, alternativas y selección del modelo
+  in1050-b1-documento-final.pdf    Documento técnico del proyecto
   img/                            Capturas y figuras de la documentación
 equipo/                           Fichas de Diego y César
 notebooks/clipquest_modelo.ipynb   Modelo y exportación paso a paso
@@ -66,6 +68,10 @@ La ejecución utiliza CPU o CUDA si está disponible. `imageio-ffmpeg` incluye
 FFmpeg para exportar MP4. Las versiones de las dependencias están fijadas en
 `requirements.txt`; la instalación y el notebook se explican en
 [uso local](instalacion.md).
+
+La receta del Space se conserva en `app/requirements.txt`, con PyTorch 2.13.0.
+Gradio lo proporciona el SDK del Space. Para ejecutar la app en una computadora
+se utiliza el `requirements.txt` de la raíz, que también incluye Gradio y spaces.
 
 ## Validación técnica
 
